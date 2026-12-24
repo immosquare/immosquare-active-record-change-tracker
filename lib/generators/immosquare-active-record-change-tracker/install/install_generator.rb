@@ -27,8 +27,6 @@ module ImmosquareActiveRecordChangeTracker
     end
 
     def migration_version
-      return if ActiveRecord::VERSION::MAJOR < 6
-
       "[#{ActiveRecord::VERSION::STRING.to_f}]"
     end
 
