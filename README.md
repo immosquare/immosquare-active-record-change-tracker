@@ -1,6 +1,6 @@
 ---
 created_at: "2024-09-30"
-updated_at: "2026-09-30"
+updated_at: "2026-12-26"
 locale: en
 tags:
   - app:immosquare-active-record-change-tracker
@@ -12,6 +12,8 @@ tags:
 `immosquare-active-record-change-tracker` is an extension that automatically tracks changes to your ActiveRecord models: it records changes to specified attributes whenever a record is saved. This README is written for the Rails developer adding the gem to an application, and covers installing it and generating its migration, enabling tracking on a model with `track_active_record_changes` and its options, the security precautions the stored diffs call for, the behaviour with Globalize translations and with paranoia soft deletes, how to read a record's history, and how to run the gem's own test suite.
 
 ## Installing the gem and generating the migration
+
+The gem requires Ruby `>= 3.2.6`, and `activerecord` and `railties` `>= 6.1`. Add it to your `Gemfile`:
 
 ```ruby
 gem "immosquare-active-record-change-tracker"
@@ -202,14 +204,12 @@ bundle exec rspec
 
 Dependencies are split in two groups, and the split is load-bearing — each group holds a different kind of dependency, and only one of the two is installed on CI:
 
-| Group         | Holds                                                                             | Installed on CI |
-| ------------- | --------------------------------------------------------------------------------- | --------------- |
-| `development` | Editor and linter tooling (`ruby-lsp`, `immosquare-cleaner`, rake)                | No              |
-| `test`        | What the specs need to run (`rspec`, `sqlite3`, `paranoia`, `json` < 3, coverage) | Yes             |
+| Group         | Holds                                                                 | Installed on CI |
+| ------------- | --------------------------------------------------------------------- | --------------- |
+| `development` | Editor and linter tooling (`ruby-lsp`, `immosquare-cleaner`, rake)    | No              |
+| `test`        | What the specs need to run (`rspec`, `sqlite3`, `paranoia`, coverage) | Yes             |
 
 Anything a spec requires belongs to `test`: the CI exports `BUNDLE_WITHOUT=development`, so a gem left in `development` is missing at run time.
-
-The `test` group pins `json` below 3. The `json` 3.x API requires keyword arguments, and `ActiveSupport::JSON.decode` still passes the parse options positionally, so loading a `HistoryRecord` `data` value raises `ArgumentError` and the suite does not boot. Drop the pin when ActiveSupport forwards those options as keywords.
 
 ## Coverage reports and the continuous integration pipeline
 
