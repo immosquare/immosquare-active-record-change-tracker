@@ -1,3 +1,11 @@
+## [0.1.6] - 2026-12-26
+
+### Changed
+- code comments are now all in English; no change in behaviour
+
+### Removed
+- install generator: the Rails 5 migration format, unreachable since ActiveRecord >= 6.1 is required
+
 ## [0.1.5] - 2026-04-28
 
 ### Fixed
